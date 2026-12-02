@@ -2,18 +2,17 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api';
 
-export default function Register({ setUser }) {
+export default function Register({setUser}) {
   const [form, setForm] = useState({ name: '', email: '', password: '', isAdmin: false });
   const [error, setError] = useState('');
   const navigate = useNavigate();
-
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
     try {
-      const { data } = await api.post('/auth/register', form);
+      const {data}=await api.post('/auth/register', form);
       localStorage.setItem('user', JSON.stringify(data));
-      setUser(data);
-      navigate('/');
+      navigate('/login');
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed');
     }
@@ -67,7 +66,7 @@ export default function Register({ setUser }) {
               Register as Admin (for testing)
             </label>
           </div>
-          <button className="btn btn-success w-100">Create Account</button>
+          <button type="submit" className="btn btn-success w-100">Create Account</button>
         </form>
       </div>
     </div>

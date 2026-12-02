@@ -10,10 +10,12 @@ export default function Login({ setUser }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
     try {
       const { data } = await api.post('/auth/login', { email, password });
-      localStorage.setItem('user', JSON.stringify(data));
-      setUser(data);
+      const sessionUser = { ...data.user, token: data.token };
+      localStorage.setItem('user', JSON.stringify(sessionUser));
+      setUser(sessionUser);
       navigate('/');
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed');
